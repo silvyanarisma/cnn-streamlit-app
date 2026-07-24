@@ -1,0 +1,24 @@
+# Virtual Environment
+.venv/
+venv/
+ENV/
+env/
+
+# AI Agent Workspace & Design Artifacts
+.agents/
+design.md
+
+# Python Cache & Bytecode
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# IDE & Workspace Settings
+.vscode/
+.idea/
+
+# OS System Files
+.DS_Store
+Thumbs.db
