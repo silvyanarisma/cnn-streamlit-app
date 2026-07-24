@@ -24,74 +24,79 @@ st.markdown("""
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
     @import url('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css');
 
+    /* Header & Sub-header (Uses Streamlit's native --text-color CSS variable) */
     .main-header {
         font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
         font-size: 2.2rem;
         font-weight: 800;
-        color: #ffffff;
         letter-spacing: -0.025em;
         margin-bottom: 0.4rem;
         line-height: 1.2;
+        color: var(--text-color, inherit) !important;
     }
     .sub-header {
         font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
         font-size: 1rem;
-        color: #94a3b8;
         margin-bottom: 1.8rem;
         font-weight: 400;
+        color: var(--text-color, inherit) !important;
+        opacity: 0.8 !important;
     }
+
+    /* Prediction Card - Translucent Glass Card matching both Dark & Light Themes */
     .prediction-card {
-        background: linear-gradient(135deg, #f6f9fc 0%, #eef2f7 100%);
-        border-radius: 12px;
-        padding: 20px;
-        border-left: 6px solid #1E88E5;
-        box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-        margin-bottom: 20px;
+        background: rgba(2, 132, 199, 0.06) !important;
+        border: 1px solid rgba(2, 132, 199, 0.2) !important;
+        border-left: 6px solid #0284c7 !important;
+        border-radius: 12px !important;
+        padding: 20px !important;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.05) !important;
+        margin-bottom: 20px !important;
     }
     .confidence-badge {
-        font-size: 1.8rem;
-        font-weight: 800;
-        color: #1E88E5;
+        font-size: 1.8rem !important;
+        font-weight: 800 !important;
+        color: #0284c7 !important;
     }
     .class-name {
-        font-size: 1.4rem;
-        font-weight: 700;
-        color: #2C3E50;
+        font-size: 1.4rem !important;
+        font-weight: 700 !important;
+        color: var(--text-color, inherit) !important;
     }
     .stProgress > div > div > div > div {
-        background-color: #1E88E5;
+        background-color: #0284c7 !important;
     }
     .bi {
         margin-right: 6px;
-        color: #1E88E5;
+        color: #0284c7 !important;
     }
 
-    /* Translucent White Banner Notification (st.info) */
+    /* Banner Notification Box (st.info) - Adaptive Contrast */
     [data-testid="stAlert"] {
-        background-color: rgba(255, 255, 255, 0.08) !important;
-        border: 1px solid rgba(255, 255, 255, 0.18) !important;
         border-radius: 8px !important;
         backdrop-filter: blur(8px) !important;
+        background-color: rgba(2, 132, 199, 0.1) !important;
+        border: 1px solid rgba(2, 132, 199, 0.3) !important;
     }
 
     [data-testid="stAlert"] p,
     [data-testid="stAlert"] span,
     [data-testid="stAlert"] div,
     [data-testid="stAlert"] [data-testid="stMarkdownContainer"] p {
-        color: #ffffff !important;
-        font-weight: 300 !important;
+        color: var(--text-color, inherit) !important;
+        font-weight: 400 !important;
     }
 
     [data-testid="stAlert"] strong,
     [data-testid="stAlert"] b {
-        color: #ffffff !important;
+        color: #0284c7 !important; /* Rich Cobalt Blue - High Contrast in both Dark & Light modes */
         font-weight: 700 !important;
     }
 
     [data-testid="stAlert"] svg {
-        fill: #ffffff !important;
-        color: #ffffff !important;
-        stroke: #ffffff !important;
+        fill: #0284c7 !important;
+        color: #0284c7 !important;
+        stroke: #0284c7 !important;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -284,7 +289,7 @@ if input_image is not None:
         }).sort_values(by="Probabilitas (%)", ascending=False).reset_index(drop=True)
 
         # Bar chart
-        st.bar_chart(df_probs.set_index("Label Kelas")["Probabilitas (%)"], color="#1E88E5")
+        st.bar_chart(df_probs.set_index("Label Kelas")["Probabilitas (%)"], color="#0284c7")
 
         # Top-5 Ranked Table
         with st.expander("Ringkasan Peringkat Top-5 (Beserta Index Raw)"):
